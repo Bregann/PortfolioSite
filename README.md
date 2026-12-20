@@ -7,7 +7,7 @@ Plain HTML and CSS, with the projects rendered from TypeScript. No framework.
 ## Editing projects
 
 All project content is in [`src/projects.ts`](src/projects.ts). Copy an entry, fill it in, then rebuild.
-Screenshots go in `assets/screenshots/` (16:10 works best); a project without one gets a placeholder.
+Screenshots go in `assets/screenshots/` (16:10 works best). Projects with a screenshot are shown large at the top; the rest are listed under "More projects".
 
 ## Building and running
 

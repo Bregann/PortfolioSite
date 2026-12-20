@@ -8,94 +8,100 @@
   <meta property="og:title" content="Benjamin Regan · Software Developer">
   <meta property="og:description" content="Self-hosted apps, web and mobile apps, and the back-end systems behind them.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photos/seal-small.webp">
+  <meta name="theme-color" content="#0d1318">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="assets/photos/seal.webp" imagesrcset="assets/photos/seal-small.webp 1024w, assets/photos/seal.webp 1920w" imagesizes="100vw">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">Benjamin Regan</a>
-      <nav aria-label="Main">
+  <header class="hero">
+    <img class="hero-photo"
+         src="assets/photos/seal.webp"
+         srcset="assets/photos/seal-small.webp 1024w, assets/photos/seal.webp 1920w"
+         sizes="100vw"
+         alt="A grey seal pup lying on dark sand, looking towards the camera">
+
+    <nav class="topbar" aria-label="Main">
+      <a class="brand" href="#top">BR</a>
+      <div class="nav-links">
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-      </nav>
+      </div>
+    </nav>
+
+    <div class="hero-text" id="top">
+      <h1>Benjamin<br>Regan</h1>
+      <p>
+        Software developer. I build the apps I use every day: a music player for the house, a finance tracker,
+        a photo gallery and the services that keep them running. Mostly C# and .NET, with Next.js and React Native on top.
+      </p>
+      <div class="hero-links">
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button ghost" href="https://github.com/Bregann" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
+
+    <a class="credit" href="https://shutterstream.bregan.me/album/104" target="_blank" rel="noopener">
+      Grey seal pup, Horsey · taken by me, hosted on ShutterStream
+    </a>
   </header>
 
-  <main id="top">
-    <section class="intro wrap">
-      <p class="eyebrow">Software developer</p>
-      <h1>I build practical apps that solve real problems, with a focus on solid back ends.</h1>
-      <p class="lede">
-        Most of what I make starts as something I wanted for myself: a music player for the house, a finance tracker,
-        a photo gallery, a way to keep an eye on all of it. These are the projects, what they do and what they're built with.
-      </p>
-      <div class="intro-links">
-        <a class="button primary" href="#projects">See projects</a>
-        <a class="button" href="https://github.com/Bregann" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </section>
+  <main>
+    <section id="projects" class="band">
+      <h2>Projects</h2>
+      <div id="featured" class="featured"></div>
 
-    <section id="projects" class="wrap section">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
-          <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
-          <button type="button" class="filter" data-filter="desktop" aria-pressed="false">Desktop</button>
-          <button type="button" class="filter" data-filter="backend" aria-pressed="false">Services</button>
-          <button type="button" class="filter" data-filter="bot" aria-pressed="false">Bots</button>
-        </div>
-      </div>
-      <div id="project-list" class="project-list"></div>
+      <h3 class="list-title">More projects</h3>
+      <div id="more" class="more"></div>
 
-      <h3 class="subhead">Smaller things</h3>
+      <h3 class="list-title">Smaller things</h3>
       <ul id="small-list" class="small-list"></ul>
     </section>
 
-    <section id="about" class="wrap section about">
-      <h2>About</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I'm a back-end focused developer who likes turning everyday annoyances into tools, websites and apps that
-            actually make life easier. Most of my work is C# and .NET on the server, with Next.js and React Native on the front.
-          </p>
-          <p>
-            Everything here is self-hosted and kept running by me: Docker, scheduled jobs, monitoring and automated
-            dependency updates included.
-          </p>
-          <p>
-            When I'm not coding you'll usually find me behind a camera, out birdwatching, or with a good book.
-          </p>
-        </div>
-        <div class="skills">
-          <h3>Back end</h3>
-          <p>C#, .NET, ASP.NET Core, Entity Framework Core, Hangfire, PostgreSQL, SQL, NUnit</p>
-          <h3>Front end and mobile</h3>
-          <p>TypeScript, React, Next.js, Mantine, TanStack Query, React Native, Expo, Electron, Blazor</p>
-          <h3>Running it</h3>
-          <p>Docker, GitHub Actions, Renovate, Serilog and Seq</p>
-        </div>
+    <section id="about" class="band about">
+      <figure class="about-photo">
+        <img src="assets/photos/pheasant.webp" alt="A male pheasant with a red face and copper feathers stepping onto a path" width="1400" height="933">
+        <figcaption>Pheasant, Sculthorpe · taken by me</figcaption>
+      </figure>
+      <div class="about-text">
+        <h2>About</h2>
+        <p>
+          I'm a back-end focused developer who likes turning everyday annoyances into tools, websites and apps
+          that actually make life easier. Everything on this page is self-hosted and kept running by me, from the
+          Docker containers and scheduled jobs to the monitoring and automated dependency updates.
+        </p>
+        <p>
+          When I'm not coding I'm usually out with a camera, birdwatching, or reading a good book.
+          My photos live on <a href="https://shutterstream.bregan.me" target="_blank" rel="noopener">ShutterStream</a>, which I built for them.
+        </p>
+        <dl class="skills">
+          <dt>Back end</dt>
+          <dd>C#, .NET, ASP.NET Core, Entity Framework Core, Hangfire, PostgreSQL, SQL, NUnit</dd>
+          <dt>Front end and mobile</dt>
+          <dd>TypeScript, React, Next.js, Mantine, TanStack Query, React Native, Expo, Electron, Blazor</dd>
+          <dt>Running it</dt>
+          <dd>Docker, GitHub Actions, Renovate, Serilog and Seq</dd>
+        </dl>
       </div>
     </section>
 
-    <section id="contact" class="wrap section contact">
-      <h2>Contact</h2>
-      <p>Want to talk about a project, or work together? Get in touch.</p>
-      <ul class="contact-links">
-        <li><a href="mailto:ben@bregan.me">ben@bregan.me</a></li>
-        <li><a href="https://github.com/Bregann" target="_blank" rel="noopener">github.com/Bregann</a></li>
-        <li><a href="https://www.linkedin.com/in/bregann/" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
+    <section id="contact" class="band contact">
+      <h2>Get in touch</h2>
+      <p>Want to talk about a project, or work together?</p>
+      <a class="email" href="mailto:ben@bregan.me">ben@bregan.me</a>
+      <p class="contact-links">
+        <a href="https://github.com/Bregann" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/bregann/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">© <span id="year"></span> Benjamin Regan</div>
-  </footer>
+  <footer class="band footer"><p>© <span id="year"></span> Benjamin Regan</p></footer>
 
   <script type="module" src="dist/main.js"></script>
 </body>

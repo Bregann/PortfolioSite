@@ -1,4 +1,5 @@
-// Renders the projects from projects.ts and wires up the filter buttons.
+// Renders the projects from projects.ts.
+// Projects with a screenshot are shown large at the top; the rest are listed underneath.
 
 import { projects, smallProjects, type Project, type SmallProject } from "./projects.js";
 
@@ -26,79 +27,45 @@ function externalLink(label: string, url: string, className?: string): HTMLAncho
   return el("a", { class: className, href: url, target: "_blank", rel: "noopener", text: label });
 }
 
-function media(project: Project): HTMLDivElement {
-  if (project.image) {
-    return el("div", { class: "project-media" }, [
-      el("img", {
-        src: project.image,
-        alt: `Screenshot of ${project.name}`,
-        loading: "lazy",
-        width: "1600",
-        height: "1000"
-      })
-    ]);
-  }
-  // No screenshot yet: a quiet placeholder with the project's initial.
-  return el("div", { class: "project-media placeholder", "aria-hidden": "true" }, [
-    el("span", { text: project.name.charAt(0) })
+function title(project: Project, tag: "h3" | "h4"): HTMLElement {
+  const heading = el(tag, {}, [project.name]);
+  if (project.status) heading.append(el("span", { class: "status", text: project.status }));
+  return heading;
+}
+
+function details(project: Project): Node[] {
+  return [
+    el("p", { class: "summary", text: project.summary }),
+    el("p", { class: "description", text: project.description }),
+    el("p", { class: "tech", text: project.tech.join(" · ") }),
+    el("p", { class: "links" }, project.links.map((l) => externalLink(l.label, l.url)))
+  ];
+}
+
+function featuredProject(project: Project): HTMLElement {
+  return el("article", { class: "feature" }, [
+    el("a", { class: "shot", href: project.links[project.links.length - 1]?.url, target: "_blank", rel: "noopener", "aria-hidden": "true", tabindex: "-1" }, [
+      el("img", { src: project.image, alt: "", loading: "lazy", width: "1600", height: "1000" })
+    ]),
+    el("div", { class: "feature-text" }, [title(project, "h3"), ...details(project)])
   ]);
 }
 
-function projectCard(project: Project): HTMLElement {
-  const title = el("h3", { class: "project-title" }, [project.name]);
-  if (project.status) title.append(el("span", { class: "status", text: project.status }));
-
-  return el("article", { class: "project", "data-tags": project.tags.join(" ") }, [
-    media(project),
-    el("div", { class: "project-body" }, [
-      title,
-      el("p", { class: "project-summary", text: project.summary }),
-      el("p", { class: "project-description", text: project.description }),
-      el("ul", { class: "tech", "aria-label": "Technology used" }, project.tech.map((t) => el("li", { text: t }))),
-      el("div", { class: "project-links" }, project.links.map((l) => externalLink(`${l.label} ↗`, l.url)))
-    ])
-  ]);
+function moreProject(project: Project): HTMLElement {
+  return el("article", { class: "entry" }, [title(project, "h4"), ...details(project)]);
 }
 
 function smallItem(project: SmallProject): HTMLLIElement {
   return el("li", {}, [
-    el("div", { class: "small-main" }, [
-      externalLink(project.name, project.url, "small-name"),
-      el("span", { class: "small-description", text: project.description })
-    ]),
+    externalLink(project.name, project.url, "small-name"),
+    el("span", { class: "small-description", text: project.description }),
     el("span", { class: "small-tech", text: project.tech })
   ]);
 }
 
-function setUpFilters(cards: HTMLElement[]): void {
-  const usedTags = new Set<string>(projects.flatMap((p) => p.tags));
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter"));
+document.getElementById("featured")?.append(...projects.filter((p) => p.image).map(featuredProject));
+document.getElementById("more")?.append(...projects.filter((p) => !p.image).map(moreProject));
+document.getElementById("small-list")?.append(...smallProjects.map(smallItem));
 
-  for (const button of buttons) {
-    const filter = button.dataset.filter ?? "all";
-    // Hide filters that would show nothing.
-    if (filter !== "all" && !usedTags.has(filter)) button.hidden = true;
-
-    button.addEventListener("click", () => {
-      for (const b of buttons) {
-        const active = b === button;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      }
-      for (const card of cards) {
-        const tags = (card.dataset.tags ?? "").split(" ");
-        card.hidden = filter !== "all" && !tags.includes(filter);
-      }
-    });
-  }
-}
-
-const list = document.getElementById("project-list");
-const smallList = document.getElementById("small-list");
 const year = document.getElementById("year");
-
-const cards = projects.map(projectCard);
-list?.append(...cards);
-smallList?.append(...smallProjects.map(smallItem));
-setUpFilters(cards);
 if (year) year.textContent = String(new Date().getFullYear());

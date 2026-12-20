@@ -1,8 +1,6 @@
 // All the content for the projects section lives here.
 // To add a project, copy one of the objects below and fill it in, then run `npm run build`.
 
-export type ProjectTag = "web" | "mobile" | "desktop" | "backend" | "bot";
-
 export interface ProjectLink {
   label: string;
   url: string;
@@ -14,9 +12,7 @@ export interface Project {
   summary: string;
   description: string;
   tech: string[];
-  /** Used by the filter buttons. */
-  tags: ProjectTag[];
-  /** Screenshot in assets/screenshots, 16:10 works best. Leave out for a placeholder. */
+  /** Screenshot in assets/screenshots, 16:10 works best. Projects with one are shown large at the top. */
   image?: string;
   /** Small label next to the name, e.g. "In development". */
   status?: string;
@@ -40,7 +36,6 @@ export const projects: Project[] = [
       "generated host between songs, offline downloads, casting to Chromecast, Sonos and DLNA speakers, Android Auto, podcasts, " +
       "audiobooks and a yearly wrap-up.",
     tech: ["C#", ".NET 11", "EF Core", "PostgreSQL", "Hangfire", "React Native", "Expo", "Electron", "SignalR", "Docker"],
-    tags: ["web", "mobile", "desktop"],
     image: "assets/screenshots/rabbithole.webp",
     links: [
       { label: "Code", url: "https://github.com/Bregann/Rabbithole" },
@@ -55,7 +50,6 @@ export const projects: Project[] = [
       "syncs daily, and you can filter by console or completion, keep a watchlist, build playlists and see the latest sets as they're released. " +
       "Alongside the website there's a mobile app and an Electron desktop ROM manager.",
     tech: ["C#", ".NET 11", "EF Core", "PostgreSQL", "Hangfire", "Next.js", "TypeScript", "Mantine", "TanStack Query", "Expo", "Electron"],
-    tags: ["web", "mobile", "desktop"],
     image: "assets/screenshots/retrotrack.webp",
     links: [
       { label: "Code", url: "https://github.com/Bregann/RetroTrack" },
@@ -70,7 +64,6 @@ export const projects: Project[] = [
       "and subscriptions, with monthly breakdowns, top merchants and 12-month trends. Around the finances sit a journal with mood tracking, " +
       "notes, tasks, a calendar with recurring events, shopping lists and document storage.",
     tech: ["C#", ".NET 10", "EF Core", "PostgreSQL", "Hangfire", "JWT", "Next.js 16", "TypeScript", "Mantine", "TanStack Query", "Recharts"],
-    tags: ["web"],
     links: [
       { label: "Code", url: "https://github.com/Bregann/Orbit" }
     ]
@@ -83,7 +76,6 @@ export const projects: Project[] = [
       "The gallery uses a justified grid that keeps every photo's shape, shows camera and lens details from EXIF, and never serves originals: " +
       "generated images have all metadata, GPS included, stripped. Optional Google Gemini captions write a title and description for each photo.",
     tech: ["C#", ".NET 10", "EF Core", "PostgreSQL", "Hangfire", "SkiaSharp", "Gemini API", "Next.js 16", "TypeScript", "Mantine"],
-    tags: ["web"],
     image: "assets/screenshots/shutterstream.webp",
     links: [
       { label: "Code", url: "https://github.com/Bregann/ShutterStream" },
@@ -98,7 +90,6 @@ export const projects: Project[] = [
       "is a Prayer altar and a quarry is a Mining node. Gatherers keep working while the app is closed, but only on what your walks have " +
       "collected, and you craft the gear that makes the next walk more productive.",
     tech: ["React Native", "Expo", "MapLibre", "Turf.js", "C#", ".NET 10", "PostgreSQL", "PostGIS", "S2 Geometry", "Hangfire", "Next.js"],
-    tags: ["mobile"],
     status: "In development",
     links: [
       { label: "Code", url: "https://github.com/Bregann/GeoSlayer" }
@@ -112,7 +103,6 @@ export const projects: Project[] = [
       "shared between Twitch chat and Discord. It runs on Twitch EventSub over websockets, and I contributed endpoints back to the " +
       "TwitchLib libraries it's built on.",
     tech: ["C#", ".NET 11", "TwitchLib", "Discord.Net", "EF Core", "PostgreSQL", "Hangfire", "OpenAI", "NUnit", "Testcontainers"],
-    tags: ["bot", "backend"],
     links: [
       { label: "Code", url: "https://github.com/Bregann/BreganTwitchBot" }
     ]
@@ -125,7 +115,6 @@ export const projects: Project[] = [
       "data with uptime checks and the GitHub API (Actions, pull requests, Dependabot alerts), accepts heartbeats and reported values from " +
       "projects, and sends a Telegram alert through CommsSender when something critical breaks. Pages update live.",
     tech: ["C#", ".NET 10", "Blazor Server", "MudBlazor", "EF Core", "PostgreSQL", "Hangfire", "GitHub API"],
-    tags: ["web", "backend"],
     links: [
       { label: "Code", url: "https://github.com/Bregann/ProjectMonitor" }
     ]
@@ -137,7 +126,6 @@ export const projects: Project[] = [
       "My other projects send their notifications through this service. Messages are queued and processed in the background with retries, " +
       "push delivery is validated, and every message has a full audit trail. A companion Expo app registers devices for push notifications.",
     tech: ["C#", ".NET 10", "EF Core", "PostgreSQL", "Hangfire", "Serilog", "Swagger", "React Native", "Expo", "Telegram Bot API"],
-    tags: ["backend", "mobile"],
     links: [
       { label: "Code", url: "https://github.com/Bregann/CommsSender" }
     ]
@@ -149,7 +137,6 @@ export const projects: Project[] = [
       "Books, games or anything else: create collections, add items with photos and custom tags, and search or filter to find " +
       "what you've got.",
     tech: ["React Native", "Expo", "TanStack Query", "C#", ".NET 11", "EF Core", "PostgreSQL", "JWT"],
-    tags: ["mobile"],
     links: [
       { label: "Code", url: "https://github.com/Bregann/Clogger" }
     ]
@@ -160,7 +147,6 @@ export const projects: Project[] = [
     description:
       "Create short links from an account, then see how they're used on a dashboard of click analytics and charts.",
     tech: ["C#", ".NET 10", "ASP.NET Core Identity", "EF Core", "SQLite", "Next.js", "TypeScript", "Mantine", "Recharts"],
-    tags: ["web"],
     links: [
       { label: "Code", url: "https://github.com/Bregann/LinkShortener" }
     ]
