@@ -256,6 +256,29 @@ h2 {
   transition: transform 0.4s ease;
 }
 
+/* Portrait phone screenshots sit upright in the middle of the same 16:10 frame. */
+.shot.phone {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(circle at 50% 40%, #1d2a33, var(--raised) 70%);
+}
+
+.shot.phone img {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: auto;
+  height: 88%;
+  aspect-ratio: auto;
+  border-radius: 18px;
+  box-shadow: 0 0 0 6px #05080b, 0 24px 48px -16px rgb(0 0 0 / 0.9);
+  transform: translateX(-50%);
+}
+
+.shot.phone:hover img {
+  transform: translateX(-50%) scale(1.015);
+}
+
 .shot:hover img {
   transform: scale(1.015);
 }

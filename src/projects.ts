@@ -12,8 +12,10 @@ export interface Project {
   summary: string;
   description: string;
   tech: string[];
-  /** Screenshot in assets/screenshots, 16:10 works best. Projects with one are shown large at the top. */
+  /** Screenshot in assets/screenshots. Projects with one are shown large at the top. */
   image?: string;
+  /** "desktop" (the default) for a 16:10 screenshot, "phone" for a portrait phone screenshot. */
+  imageType?: "desktop" | "phone";
   /** Small label next to the name, e.g. "In development". */
   status?: string;
   links: ProjectLink[];
@@ -64,6 +66,7 @@ export const projects: Project[] = [
       "and subscriptions, with monthly breakdowns, top merchants and 12-month trends. Around the finances sit a journal with mood tracking, " +
       "notes, tasks, a calendar with recurring events, shopping lists and document storage.",
     tech: ["C#", ".NET 10", "EF Core", "PostgreSQL", "Hangfire", "JWT", "Next.js 16", "TypeScript", "Mantine", "TanStack Query", "Recharts"],
+    image: "assets/screenshots/orbit.webp",
     links: [
       { label: "Code", url: "https://github.com/Bregann/Orbit" }
     ]
@@ -115,6 +118,7 @@ export const projects: Project[] = [
       "data with uptime checks and the GitHub API (Actions, pull requests, Dependabot alerts), accepts heartbeats and reported values from " +
       "projects, and sends a Telegram alert through CommsSender when something critical breaks. Pages update live.",
     tech: ["C#", ".NET 10", "Blazor Server", "MudBlazor", "EF Core", "PostgreSQL", "Hangfire", "GitHub API"],
+    image: "assets/screenshots/projectmonitor.webp",
     links: [
       { label: "Code", url: "https://github.com/Bregann/ProjectMonitor" }
     ]
@@ -137,18 +141,10 @@ export const projects: Project[] = [
       "Books, games or anything else: create collections, add items with photos and custom tags, and search or filter to find " +
       "what you've got.",
     tech: ["React Native", "Expo", "TanStack Query", "C#", ".NET 11", "EF Core", "PostgreSQL", "JWT"],
+    image: "assets/screenshots/clogger.webp",
+    imageType: "phone",
     links: [
       { label: "Code", url: "https://github.com/Bregann/Clogger" }
-    ]
-  },
-  {
-    name: "LinkShortener",
-    summary: "A link shortener with click analytics.",
-    description:
-      "Create short links from an account, then see how they're used on a dashboard of click analytics and charts.",
-    tech: ["C#", ".NET 10", "ASP.NET Core Identity", "EF Core", "SQLite", "Next.js", "TypeScript", "Mantine", "Recharts"],
-    links: [
-      { label: "Code", url: "https://github.com/Bregann/LinkShortener" }
     ]
   }
 ];

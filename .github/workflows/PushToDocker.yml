@@ -1,0 +1,40 @@
+name: Build and Publish Docker Image
+
+on:
+  push:
+    branches:
+      - main
+    # Nothing in the Docker image changes for these, so don't rebuild it
+    paths-ignore:
+      - "unraid/**"
+      - "renovate.json"
+      - "**/*.md"
+      - ".github/**"
+  workflow_dispatch:
+
+# One deploy at a time. If several merges land while one is running,
+# GitHub keeps only the newest waiting run, so a burst of merges builds once.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    # Any self-hosted runner: the PC or Unraid, whichever is free
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Build the site image
+        run: docker build -t 192.168.1.100:5000/portfoliosite:latest .
+
+      - name: Push the image
+        run: docker push 192.168.1.100:5000/portfoliosite:latest
+
+      - name: Clean up old images and build cache
+        # Each build re-tags :latest, leaving the previous image dangling on the runner.
+        if: always()
+        run: |
+          docker image prune -f
+          docker builder prune -f --filter until=168h

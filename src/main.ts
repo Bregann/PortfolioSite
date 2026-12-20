@@ -44,8 +44,10 @@ function details(project: Project): Node[] {
 
 function featuredProject(project: Project): HTMLElement {
   return el("article", { class: "feature" }, [
-    el("a", { class: "shot", href: project.links[project.links.length - 1]?.url, target: "_blank", rel: "noopener", "aria-hidden": "true", tabindex: "-1" }, [
-      el("img", { src: project.image, alt: "", loading: "lazy", width: "1600", height: "1000" })
+    el("a", { class: project.imageType === "phone" ? "shot phone" : "shot", href: project.links[project.links.length - 1]?.url, target: "_blank", rel: "noopener", "aria-hidden": "true", tabindex: "-1" }, [
+      project.imageType === "phone"
+        ? el("img", { src: project.image, alt: "", loading: "lazy" })
+        : el("img", { src: project.image, alt: "", loading: "lazy", width: "1600", height: "1000" })
     ]),
     el("div", { class: "feature-text" }, [title(project, "h3"), ...details(project)])
   ]);
