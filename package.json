@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npx --yes serve -l 4173 ."
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
