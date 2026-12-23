@@ -45,6 +45,20 @@ export const projects: Project[] = [
     ]
   },
   {
+    name: "Fledge",
+    summary: "A birdwatching app that turns the UK's nature reserves into collections.",
+    description:
+      "Pick a reserve on the map, see which birds are likely there this month, then tick them off on your trip, even without signal. " +
+      "When you don't know what you're looking at, it narrows it down by what you noticed, recognises songs and calls on the device " +
+      "itself, or suggests birds from a photo. It covers 139 reserves and 275 birds, with badges and seasonal sets to fill.",
+    tech: ["C#", ".NET 11", "EF Core", "PostgreSQL", "PostGIS", "Hangfire", "React Native", "Expo", "MapLibre", "ONNX Runtime", "Gemini API", "Docker"],
+    image: "assets/screenshots/fledge.webp",
+    status: "In development",
+    links: [
+      { label: "Code", url: "https://github.com/Bregann/fledge" }
+    ]
+  },
+  {
     name: "RetroTrack",
     summary: "An achievement tracker for RetroAchievements.org.",
     description:
