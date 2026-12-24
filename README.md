@@ -23,8 +23,8 @@ npm run serve    # serves the site on http://localhost:4173
 
 Pushing to `main` deploys it, the same way as my other projects:
 
-1. `.github/workflows/PushToDocker.yml` runs on a self-hosted runner, builds the Docker image
-   (which compiles the TypeScript) and pushes it to the registry at `192.168.1.100:5000/portfoliosite:latest`.
+1. `.github/workflows/PushToDocker.yml` runs on GitHub's runners, builds the Docker image
+   (which compiles the TypeScript) and publishes it as `ghcr.io/bregann/portfoliosite:latest`.
 2. On Unraid, the container comes from `unraid/portfoliosite.xml`: nginx serving the site on port 8080,
    mapped to 8090 on the host. Nginx Proxy Manager sits in front of it with the domain.
 
