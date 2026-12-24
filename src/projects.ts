@@ -16,6 +16,8 @@ export interface Project {
   image?: string;
   /** "desktop" (the default) for a 16:10 screenshot, "phone" for a portrait phone screenshot. */
   imageType?: "desktop" | "phone";
+  /** The app's icon, in assets/icons. Shown before the name. */
+  icon?: string;
   /** Small label next to the name, e.g. "In development". */
   status?: string;
   links: ProjectLink[];
@@ -52,6 +54,7 @@ export const projects: Project[] = [
       "When you don't know what you're looking at, it narrows it down by what you noticed, recognises songs and calls on the device " +
       "itself, or suggests birds from a photo. It covers 523 reserves and 275 birds, with badges and seasonal sets to fill.",
     tech: ["C#", ".NET 11", "EF Core", "PostgreSQL", "PostGIS", "Hangfire", "React Native", "Expo", "MapLibre", "ONNX Runtime", "Claude API", "Docker"],
+    icon: "assets/icons/fledge.webp",
     image: "assets/screenshots/fledge.webp",
     status: "In development",
     links: [

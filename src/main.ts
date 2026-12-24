@@ -28,7 +28,10 @@ function externalLink(label: string, url: string, className?: string): HTMLAncho
 }
 
 function title(project: Project, tag: "h3" | "h4"): HTMLElement {
-  const heading = el(tag, {}, [project.name]);
+  const heading = el(tag, {}, [
+    project.icon ? el("img", { class: "project-icon", src: project.icon, alt: "", width: "48", height: "48" }) : null,
+    project.name
+  ]);
   if (project.status) heading.append(el("span", { class: "status", text: project.status }));
   return heading;
 }
