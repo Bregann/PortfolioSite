@@ -50,8 +50,8 @@ export const projects: Project[] = [
     description:
       "Pick a reserve on the map, see which birds are likely there this month, then tick them off on your trip, even without signal. " +
       "When you don't know what you're looking at, it narrows it down by what you noticed, recognises songs and calls on the device " +
-      "itself, or suggests birds from a photo. It covers 139 reserves and 275 birds, with badges and seasonal sets to fill.",
-    tech: ["C#", ".NET 11", "EF Core", "PostgreSQL", "PostGIS", "Hangfire", "React Native", "Expo", "MapLibre", "ONNX Runtime", "Gemini API", "Docker"],
+      "itself, or suggests birds from a photo. It covers 523 reserves and 275 birds, with badges and seasonal sets to fill.",
+    tech: ["C#", ".NET 11", "EF Core", "PostgreSQL", "PostGIS", "Hangfire", "React Native", "Expo", "MapLibre", "ONNX Runtime", "Claude API", "Docker"],
     image: "assets/screenshots/fledge.webp",
     status: "In development",
     links: [
