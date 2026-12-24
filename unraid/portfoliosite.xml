@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>portfoliosite</Name>
-  <Repository>192.168.1.100:5000/portfoliosite:latest</Repository>
+  <Repository>ghcr.io/bregann/portfoliosite:latest</Repository>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
